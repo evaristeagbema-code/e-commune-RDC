@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion e-commune</title>
+  <link rel="stylesheet" href="création-compte.css">
+</head>
+<body>
+  <div class="form-contenair">
+   <div class="form-box">
+    <div class="form-header">
+     <div class="logo">🔑</div>
+      <h2>Créer un compte</h2>
+      <p style="color: white;">Accéder facilement à notre plateforme</p>
+     
+    </div>
+
+    <form id="inscriptionForm">
+      <b><a href="../page d'acceuil.html" class="aceuil">🏠page d'acceuil</a></b><br><br>
+     
+      <div class="input-group">
+        <label for="name">Nom complet</label>
+        <input type="text"
+        placeholder="EX:Evariste ASSER">
+      </div>
+
+      <div 
+       class="input-group">
+       <label for="email">Adresse Email</label>
+       <input type="email" id="email"
+       placeholder="nom@e-Commune.com" required>
+      </div>
+
+      <div class="input-group">
+        <label for="telephone">Télephone/whatsapp</label>
+        <input type="tel" id="telephone"
+        placeholder="+243..............." required>
+      </div>
+
+      <div class="input-groupe">
+        <div class="input-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password"placeholder="Entrer votre mot de passe" required>
+          </div>
+          
+        </div>
+        
+        <div class="input-group">
+         <label for="password">confirmer le Mot de passe</label>
+         <input type="password" id="passsword" placeholder="confirmer votre mot de passe" required>
+        </div>
+
+        <div class="strength-container">
+       <div class="strength-bar">
+        <div class="strength-progress">
+
+        </div>
+       </div>
+       <p id="strengthText">Sécurité du Mot de passe</p>
+      </div>
+      <ul class="passsword-rules">
+       <li id="ruleLength">8 caractères minimun</li>
+       <li id="ruleUpper">Une lettre majuscule</li>
+       <li id="ruleNumber">Un chiffre</li>
+       <li id="ruleSpecial">Un caractère spécial</li>
+      </ul>
+      <p>Vous avez déjà un compte?<a href="../connexion.html">connectez vous</a></p>
+      </div>
+      <button type="submit" class="submit-btn">Créer votre compte</button>
+      <p id="message"></p>
+    </form>
+    <div class="form-footer">
+      <p>
+        votre Sécurité notre priorité 🔐
+      </p>
+    </div>
+   </div>
+  </div>
+  <script src="création-compte.js"></script>
+</body>
+</html>
+

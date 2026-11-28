@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-image: 
+    linear-gradient(rgb(0, 0, 0, 0.5),
+                     rgb(0, 0, 0, 0.5)),
+        url('../IMAGE/IMG-20261125-WA0004.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    min-height: 100vh;
+
+}
+
+.aceuil {
+
+  width: 100%;
+  display: grid;
+  justify-content: center;
+  gap: 12px;
+  background: rgb(16, 16, 187);
+  text-decoration: none;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+    
+ 
+/* CONTENEUR PRINCIPAL */
+ 
+.form-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+ 
+/* CARTE DU FORMULAIRE */
+ 
+.form-box {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 50, 120, 0.12);
+    border: 1px solid #e5eaf5;
+    animation: apparition 0.7s ease;
+}
+ 
+/* ANIMATION */
+ 
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+ 
+/* EN-TETE */
+ 
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+ 
+.logo {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+ 
+.form-header h2 {
+    color: #0047ab;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+ 
+.form-header p {
+    color: #7a879b;
+    font-size: 14px;
+}
+ 
+/* CHAMPS */
+ 
+.input-group {
+    margin-bottom: 22px;
+}
+ 
+.input-group label {
+    display: block;
+    color: #344563;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+ 
+.input-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    outline: none;
+    background: #f8faff;
+    font-size: 15px;
+    color: #253858;
+    transition: 0.3s ease;
+}
+ 
+.input-group input:focus {
+    border-color: #0047ab;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 71, 171, 0.10);
+}
+ 
+.input-group input::placeholder {
+    color: #a8b2c3;
+}
+ 
+/* MOT DE PASSE */
+ 
+.password-wrapper {
+    position: relative;
+}
+ 
+.password-wrapper input {
+    padding-right: 50px;
+}
+ 
+.eye-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+ 
+/* INDICATEUR DE SECURITE */
+ 
+.strength-container {
+    margin-top: 12px;
+}
+ 
+.strength-bar {
+    height: 7px;
+    background: #e9edf3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+ 
+#strengthProgress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+ 
+#strengthText {
+    font-size: 13px;
+    color: #7a879b;
+    margin-top: 8px;
+    font-weight: 600;
+}
+ 
+/* REGLES DU MOT DE PASSE */
+ 
+.password-rules {
+    list-style: none;
+    margin-top: 12px;
+}
+ 
+.password-rules li {
+    font-size: 12px;
+    color: #8994a5;
+    margin-bottom: 6px;
+    transition: 0.3s;
+}
+ 
+.password-rules li.valid {
+    color: #16a36a;
+}
+ 
+/* BOUTON */
+ 
+.submit-btn {
+    width: 30%;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0047ab, #4169e1);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+ 
+.submit-btn:hover {
+    background: linear-gradient(135deg, #003580, #2452c5);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 71, 171, 0.25);
+}
+ 
+.submit-btn:active {
+    transform: scale(0.98);
+}
+ 
+/* MESSAGE */
+ 
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+ 
+#message.success {
+    color: #16a36a;
+}
+ 
+#message.error {
+    color: #dc3545;
+}
+ 
+/* PIED DE PAGE */
+ 
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+ 
+.form-footer p {
+    font-size: 12px;
+    color: #8994a5;
+}
+/* CENTRER LE FORMULAIRE */
+
+.form-container {
+    width: 100%;
+    min-height: 50vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 25px;
+
+}
+ 
+.form-box {
+    width: 50%;
+    max-width: 460px;
+    margin: auto;
+}
+/* RESPONSIVE */
+ 
+@media screen and (max-width: 480px) {
+    .form-box {
+        padding: 25px 20px;
+    }
+ 
+    .form-header h2 {
+        font-size: 22px;
+    }
+ 
+    .input-group input {
+        padding: 12px;
+    }
+ 
+    .submit-btn {
+        font-size: 14px;
+    }
+}

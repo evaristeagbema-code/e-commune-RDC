@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Commune RDC</title>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+ <b><a href="../page d'acceuil.html">🏠page d'acceuil</a></b>
+<div class="app-container">
+  <!-- En-tête de l'application -->
+  <header>
+    <h1><img src="/IMAGE/IMG-20261125-WA0004.jpg" alt="notre logo" class="logoASSER">🇨🇩 e-Commune RDC</h1>
+    <p>Portail officiel des services citoyens & Hébergement Diaspora</p>
+  </header>
+ 
+  <!-- Menu de navigation par onglets (avec badge dynamique pour l'Admin) -->
+  <div class="nav-tabs">
+    <button id="tabForm" class="tab-btn active" onclick="changerOnglet('form')">📝 Demande</button>
+    <button id="tabSuivi" class="tab-btn" onclick="changerOnglet('suivi')">🔍 Suivi</button>
+    <button id="tabGuide" class="tab-btn" onclick="changerOnglet('guide')">📋 Guide</button>
+    <button id="tabCommunes" class="tab-btn" onclick="changerOnglet('communes')">🏙️ Districts</button>
+    <button id="tabAdmin" class="tab-btn" onclick="changerOnglet('admin')">📊 Admin <span id="badgeAttente" style="background: #dc3545; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; display: none; margin-left: 3px;">0</span></button>
+  </div><br><br>
+ 
+  <!-- SECTION 1 : Formulaire Citoyen / Diaspora -->
+  <div id="sectionForm" class="app-section">
+    <div class="card">
+      <h2> <center>Soumettre un dossier ou préparer son retour</center></h2>
+ 
+      <div class="field">
+        <label>Nom complet :</label>
+        <input type="text" id="inputNom" placeholder="Ex : Chantal Mulamba" />
+      </div>
+ 
+      <div class="field">
+        <label>Téléphone ou WhatsApp :</label>
+        <input type="tel" id="inputTel" placeholder="Ex : +243..." />
+      </div>
+ 
+      <div class="field">
+        <label>N° de Carte d'identité ou Carte d'électeur :</label>
+        <input type="text" id="inputCarteIdentite" placeholder="Ex : Numéro de carte..." />
+      </div>
+ 
+      <div class="field" style="background: #f8f9fa; padding: 10px; border-radius: 6px; border: 1px solid #ddd;">
+        <label style="color: #0047ab;">📷 Joindre la Carte d'identité originale (Photo / Scan) :</label>
+        <input type="file" id="inputFileIdentite" accept="image/*,application/pdf" style="padding: 6px; font-size: 12px;" />
+      </div>
+ 
+      <div class="field">
+        <label>Statut de résidence :</label>
+        <select id="inputStatutRes" onchange="gererChangementStatut()">
+          <option value="Résident en RDC">Résident au pays (RDC)</option>
+          <option value="Diaspora / Étranger">Diaspora / Vit à l'étranger (Retour en RDC)</option>
+        </select>
+      </div>
+ 
+      <!-- Bloc Diaspora -->
+      <div id="blocDiaspora" style="display: none; background: #eef4fc; padding: 10px; border-radius: 6px; margin-bottom: 12px; border: 1px dashed #0047ab;">
+        <p style="margin: 0 0 8px 0; font-size: 12px; font-weight: bold; color: #0047ab;">🌍 Informations Spécifiques Diaspora</p>
+ 
+        <div class="field">
+          <label>Adresse complète actuelle (À l'étranger) :</label>
+          <input type="text" id="inputAdresseActuelle" placeholder="Ex : 12 Avenue de la Paix, Paris..." />
+        </div>
+ 
+        <div class="field">
+          <label>Ancienne Avenue de référence en RDC :</label>
+          <input type="text" id="inputAvenue" placeholder="Ex : Av. de la Liberation, N° 24..." />
+        </div>
+      </div>
+ 
+      <div class="field">
+        <label>District souhaité (Kinshasa) :</label>
+        <select id="inputDistrict">
+          <option value="Lukunga">District de la Lukunga</option>
+          <option value="Mont Amba">District de Mont Amba</option>
+          <option value="Funa">District de la Funa</option>
+          <option value="Tshangu">District de la Tshangu</option>
+          <option value="Autre Province">Autre Province</option>
+        </select>
+      </div>
+ 
+      <div class="field">
+        <label>Type de document ou service :</label>
+        <select id="inputService">
+          <option value="Certificat de Résidence">Certificat de Résidence</option>
+          <option value="Acte de Naissance">Acte de Naissance</option>
+          <option value="Attestation d'installation (Diaspora)">Attestation d'installation & Réservation Hôtel</option>
+          <option value="Casier Judiciaire">Casier Judiciaire</option>
+        </select>
+      </div>
+ 
+      <div class="field">
+        <label>Travail, Activité ou Projet prévu en RDC :</label>
+        <textarea id="inputDetails" placeholder="Ex : Investissement immobilier à Ngaliema..."></textarea>
+      </div>
+ 
+      <button type="submit" id="btnSoumettre">Valider et Transmettre</button>
+    </div>
+  </div>
+ 
+  <!-- SECTION 2 : Suivi de Dossier & Contact Admin -->
+  <div id="sectionSuivi" class="app-section" style="display: none;">
+    <div class="card">
+      <h2>🔍 Suivre mon dossier en temps réel</h2>
+ 
+      <div class="field" style="margin-bottom: 12px; margin-top: 10px;">
+        <input type="text" id="inputRechercheSuivi" placeholder="Ex : +243... ou Numéro de carte..." />
+      </div>
+      <button type="button" onclick="rechercherMonDossier()" style="background: #0047ab; margin-bottom: 15px;">Vérifier mon statut</button>
+ 
+      <div id="resultatSuiviContainer"></div>
+    </div>
+ 
+    <div class="card" style="margin-top: 15px; background: #f8f9fa; border-left: 4px solid #0047ab;">
+      <h3 style="color: #0047ab; font-size: 14px; margin-top: 0;">📞 Besoin d'aide ? Contactez l'Administration</h3>
+      <p style="font-size: 12px; color: #444; margin: 6px 0;">
+        Pour toute assistance ou réclamation concernant votre dossier :
+      </p>
+      <p style="font-size: 13px; margin: 6px 0;">
+        🌐 <strong>Site Web :</strong> <a href="http://www.e-commune.rdc" target="_blank" style="color: #0047ab; text-decoration: none;">www.e-commune RDC</a>
+      </p>
+      <p style="font-size: 13px; margin: 6px 0;">
+        📱 <strong>WhatsApp :</strong> <a href="https://wa.me/243815401628" target="_blank" style="color: #28a745; font-weight: bold; text-decoration: none;">+243 815 401 628</a>
+      </p>
+    </div>
+  </div>
+ 
+  <!-- SECTION 3 : Guide & Checklist Diaspora -->
+  <div id="sectionGuide" class="app-section" style="display: none;">
+    <div class="card">
+      <h2>📋 Guide Pratique & Checklist pour la Diaspora</h2>
+      <p style="font-size: 13px; color: #555; margin-bottom: 15px;">
+        Préparez votre retour ou votre séjour à Kinshasa étape par étape :
+      </p>
+ 
+      <div class="commune-card">
+        <h3>✅ Étape 1 : Documents officiels</h3>
+        <p>Munissez-vous de votre passeport valide et de votre pièce d'identité originale (carte d'électeur ou carte d'identité) scannée pour l'envoi.</p>
+      </div>
+ 
+      <div class="commune-card">
+        <h3>✅ Étape 2 : Choix du District & Projet</h3>
+        <p>Sélectionnez le district adapté à vos activités (Lukunga pour les affaires/diplomatie, Mont Amba pour l'universitaire/commerce, Funa ou Tshangu).</p>
+      </div>
+ 
+      <div class="commune-card">
+        <h3>✅ Étape 3 : Hébergement & Validation</h3>
+        <p>Une fois votre dossier validé par l'administration, bénéficiez de notre orientation vers les hôtels partenaires et structures d'accueil de transition.</p>
+      </div>
+ 
+      <div class="commune-card">
+        <h3>✅ Étape 4 : Retrait des documents</h3>
+        <p>Retirez vos certificats officiels (Résidence, Naissance, Casier judiciaire) directement auprès de l'antenne communale désignée.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SECTION 4 : Districts & Communes (24 Communes) -->
+  <div id="sectionCommunes" class="app-section" style="display: none;">
+    <div class="card">
+      <h2>🏙️ Districts, Communes & Hébergements</h2>
+      <div class="field" style="margin-bottom: 15px;">
+        <input type="text" id="inputRechercheCommune" placeholder="🔍 Rechercher une commune ou un district..." oninput="filtrerCommunes()" />
+      </div>
+ 
+      <div id="listeCommunesContainer">
+        <!-- 1. District de la Lukunga -->
+        <div class="commune-card" data-nom="lukunga gombe ngaliema kinshasa lingwala barumbu kintambo">
+          <h3>🏢 District de la Lukunga</h3>
+          <p><strong>Communes :</strong> Gombe, Ngaliema, Lingwala, Barumbu, Kintambo.</p>
+          <p><strong>Profil :</strong> Centre des affaires, diplomatique et résidentiel haut standing.</p>
+        </div>
+ 
+        <!-- 2. District de Mont Amba -->
+        <div class="commune-card" data-nom="mont amba limete lemba matete kisenso ngaba">
+          <h3>🎓 District de Mont Amba</h3>
+          <p><strong>Communes :</strong> Limete, Lemba, Matete, Kisenso, Ngaba.</p>
+          <p><strong>Profil :</strong> Pôle universitaire, industriel et commercial dynamique.</p>
+        </div>
+ 
+        <!-- 3. District de la Funa -->
+        <div class="commune-card" data-nom="funa kalamu bandalungwa bumbu selembao kasavubu matonge">
+          <h3>🎵 District de la Funa</h3>
+          <p><strong>Communes :</strong> Kalamu, Bandalungwa, Bumbu, Selembao, Kasa-Vubu.</p>
+          <p><strong>Profil :</strong> Cœur culturel, historique et quartier populeux animé (Matonge).</p>
+        </div>
+ 
+        <!-- 4. District de la Tshangu -->
+        <div class="commune-card" data-nom="tshangu ndjili masina kimbaseke nsele maluku aeroport">
+          <h3>✈️ District de la Tshangu</h3>
+          <p><strong>Communes :</strong> N'Djili, Masina, Kimbanseke, N'Sele, Maluku.</p>
+          <p><strong>Profil :</strong> Grand carrefour d'expansion Est et porte d'entrée aérienne.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SECTION 5 : Admin -->
+  <div id="sectionAdmin" class="app-section" style="display: none;">
+    <div id="adminLoginBox" class="card">
+      <h2>🔒 Connexion Administrateur</h2>
+      <div class="field">
+        <label>Mot de passe :</label>
+        <input type="password" id="inputPassword" placeholder="Entrez le mot de passe" />
+      </div>
+      <button type="button" id="btnLogin" onclick="verifierMotDePasse()" style="background: #0047ab;">Se connecter</button>
+    </div>
+ 
+    <div id="adminDashboard" style="display: none;" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2 style="margin:0;">Tableau de Bord</h2>
+        <button type="button" onclick="deconnexionAdmin()" style="background: #dc3545; padding: 6px 10px; font-size: 12px; width: auto;">Déconnexion</button>
+      </div>
+ 
+      <div class="stats-box">
+        <div class="stat-card"><span id="statTotal" class="stat-num">0</span><span class="stat-label">Total</span></div>
+        <div class="stat-card"><span id="statAttente" class="stat-num" style="color: orange;">0</span><span class="stat-label">En attente</span></div>
+        <div class="stat-card"><span id="statAcceptes" class="stat-num" style="color: green;">0</span><span class="stat-label">Acceptés</span></div>
+      </div>
+ 
+      <div class="field" style="margin-bottom: 15px;">
+        <input type="text" id="inputRecherche" placeholder="🔍 Rechercher par nom ou téléphone..." oninput="filtrerDossiers()" />
+      </div>
+ 
+      <div id="listeDossiers"></div>
+    </div>
+  </div>
+</div>
+ 
+<script src="script.js"></script>
+</body>
+</html>

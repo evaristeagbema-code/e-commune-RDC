@@ -1,0 +1,213 @@
+*
+body {
+  font-family: 'Segoe UI', Tahoma,
+  Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 10px;
+  color: #333;
+}
+.logoASSER{
+  width: 90px;
+  height: 50px;
+}
+.app-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+ 
+header {
+  text-align: center;
+  background: #01122b;
+  color: white;
+  padding: 12px;
+  border-radius: 8px 8px 0 0;
+}
+ 
+header h1 {
+  margin: 0;
+  font-size: 17px;
+}
+ 
+header p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  opacity: 0.9;
+}
+ 
+.nav-tabs {
+  display: flex;
+  background: #ffffff;
+  border-bottom: 2px solid #ddd;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+ 
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  background: #f8f9fa;
+  border: none;
+  font-weight: bold;
+  font-size: 11px;
+  cursor: pointer;
+  color: #555;
+  text-align: center;
+  border-right: 1px solid #eee;
+  min-width: 55px;
+}
+ 
+.tab-btn.active {
+  background: #ffffff;
+  color: #0047ab;
+  border-bottom: 3px solid #0047ab;
+}
+ 
+.app-section {
+  background: white;
+  padding: 15px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+ 
+.card h2 {
+  font-size: 15px;
+  color: #0047ab;
+  margin-top: 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+ 
+.field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+ 
+label {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #444;
+}
+ 
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+ 
+textarea {
+  height: 80px;
+  resize: none;
+}
+ 
+button {
+  width: 100%;
+  background: rgb(7, 7, 59);
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+ 
+.commune-card {
+  background: #f9fbfd;
+  border: 1px solid #d0e1f9;
+  border-left: 4px solid #0047ab;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+ 
+.commune-card h3 {
+  margin: 0 0 6px 0;
+  color: #0047ab;
+  font-size: 14px;
+}
+ 
+.commune-card p {
+  margin: 4px 0;
+  color: #444;
+}
+ 
+.stats-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+ 
+.stat-card {
+  flex: 1;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+ 
+.stat-num {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0047ab;
+}
+ 
+.stat-label {
+  font-size: 10px;
+  color: #666;
+  text-transform: uppercase;
+}
+ 
+.dossier-item {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #0047ab;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+ 
+.dossier-item p {
+  margin: 4px 0;
+}
+ 
+.actions-box {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}
+ 
+.btn-acc {
+  background: #040335;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  width: auto;
+  margin-top: 0;
+}
+ 
+.btn-ref {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  width: auto;
+  margin-top: 0;
+}
