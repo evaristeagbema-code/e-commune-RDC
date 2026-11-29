@@ -37,9 +37,9 @@
       <a href="#communes">Les communes</a>
       <a href="#actualites">Actualités</a>
       <a href="#contact">Contact</a></nav>
-    <a class="login-btn" href="connexion.html">Mon espace <span>↗</span></a>
+    <a class="login-btn" href="./pages/connexion.html">Mon espace <span>↗</span></a>
     <button class="menu-btn" id="menuToggle" aria-label="Ouvrir le menu"
-    arial-expended="false">☰</button>
+    aria-expended="false">☰</button>
   </div>
 </header>
   <main>
@@ -187,10 +187,46 @@
       </div>
     </section>
   </main>
-  <footer class="footer" id="contact"><div class="footer-glow"></div><div class="container"><div class="footer-top"><div class="footer-brand-col"><a class="brand footer-brand" href="#accueil"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 10v13c0 10-7 18-17 22C14 41 7 33 7 23V10L24 3Z"/><path d="M15 20h18M18 20v11m6-11v11m6-11v11M13 33h22M20 15l4-4 4 4"/></svg></span><span class="brand-text"><strong>e-Commune <em>RDC</em></strong><small>LE SERVICE PUBLIC, PLUS PROCHE</small></span></a><p>Le numérique au service des citoyens, des communes et du développement local en République démocratique du Congo.</p><div class="socials"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="X">𝕏</a><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="YouTube">▶</a></div></div>
-      <div class="footer-col"><span class="footer-title">EXPLORER</span><a href="#apropos">À propos</a><a href="#services">Nos services</a><a href="#communes">Les communes</a><a href="#actualites">Actualités</a></div>
-      <div class="footer-col"><span class="footer-title">ESPACE CITOYEN</span><a href="connexion.html">Mon espace</a><a href="services.html">Services administratifs</a><a href="suivi.html">Suivi des dossiers</a><a href="guide.html">Guide du citoyen</a></div>
-      <div class="footer-col contact-col"><span class="footer-title">RESTONS EN CONTACT</span><p>Une question ou besoin d'orientation ? Retrouvez les informations de contact de votre administration.</p><a class="footer-contact" href="mailto:contact@e-commune.cd">✉ &nbsp; Nous contacter</a><span class="footer-country">✦ &nbsp; République démocratique du Congo</span></div>
+  <footer class="footer" id="contact"><div class="footer-glow">
+
+  </div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a class="brand footer-brand" href="#accueil">
+          <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 41 10v13c0 10-7 18-17 22C14 41 7 33 7 23V10L24 3Z"/>
+            <path d="M15 20h18M18 20v11m6-11v11m6-11v11M13 33h22M20 15l4-4 4 4"/></svg></span>
+            <span class="brand-text"><strong>e-Commune <em>RDC</em></strong>
+              <small>LE SERVICE PUBLIC, PLUS PROCHE</small></span></a>
+              <p>Le numérique au service des citoyens, des communes et du développement local en République démocratique du Congo.</p>
+              <div class="socials">
+                <a href="#contact" aria-label="Facebook">f</a>
+                <a href="#contact" aria-label="X">𝕏</a>
+                <a href="#contact" aria-label="Instagram">◎</a>
+                <a href="#contact" aria-label="YouTube">▶</a>
+              </div>
+            </div>
+      <div class="footer-col">
+        <span class="footer-title">EXPLORER</span>
+        <a href="#apropos">À propos</a>
+        <a href="#services">Nos services</a>
+        <a href="#communes">Les communes</a>
+        <a href="#actualites">Actualités</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-title">ESPACE CITOYEN</span>
+        <a href="./pages/connexion.html">Mon espace</a>
+        <a href="./pages/page.html">Services administratifs</a>
+        <a href="suivi.html">Suivi des dossiers</a>
+        <a href="guide.html">Guide du citoyen</a>
+      </div>
+      <div class="footer-col contact-col">
+        <span class="footer-title">RESTONS EN CONTACT</span>
+        <p>Une question ou besoin d'orientation ? Retrouvez les informations de contact de votre administration.</p>
+        <a class="footer-contact" href="mailto:contact@e-commune.cd">✉ &nbsp; Nous contacter</a>
+        <span class="footer-country">✦ &nbsp; République démocratique du Congo</span>
+      </div>
       </div>
     <div class="footer-banner">
         <span>UNE RDC CONNECTÉE COMMENCE DANS NOS COMMUNES.</span>
@@ -206,35 +242,35 @@
     </div>
    </footer>
    <script>
-    const menuToggle =
-document .getElementById("menuToggle");
-
-const mainNav =
-document .querySelector("main-nav");
-
-menuToggle. addEventListener("click", () => {
-    mainNav.classList.contains("is-open");
-menuToggle.setAttribute("arial-expanded", ouvert);
-
-menuToggle.innerHTML = ouvert ?
-"X" : "☰";
-});
-
-//fermer le menu après avoir choisi un rubrique
-
-mainNav.querySelectorAll("a").forEach(
-    " 1 ien",() => {
-      
-        AudioListener.addEventListener(
-          "clik", ()=> {
-        mainNav.classList.remove("is-open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.innerHTML = "☰";
-    })
-})
+    document.addEventListener("DOMContentLoaded",
+      function () {
+        const button = 
+        document.getElementById("menuToggle");
+        const menu = 
+        document.querySelector(".main-nav");
+         if (!button || !menu) return;
+        button.addEventListener("click",
+          function (){
+            const ouvert = menu.classList.toggle("is-open");
+            button.innerHTML = ouvert ? "X" : "▤";
+            button.setAttribute ("aria-expanded", ouvert);
+            button.setAttribute("aria-expanded", ouvert);
+            button.setAttribute ("aria-expanded", ouvert);
+             button.setAttribute(
+              "aria-label",
+              ouvert ? "fermer le menu" : "ouvrir le menu"
+             );
+          }
+        );
+        menu.querySelectorALL("a"). forEach(function (line) {
+            lien.addEventListener("click", function () {
+              menu.classList.remove("is-open");
+                bouton.innerHTML = "▤";
+          bouton.setAttribute("aria-expanded", "false");
+            });
+        });
+      }
+    );
    </script>
 </body>
 </html>

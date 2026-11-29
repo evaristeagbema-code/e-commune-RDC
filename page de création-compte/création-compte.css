@@ -226,7 +226,34 @@ body {
 .submit-btn:active {
     transform: scale(0.98);
 }
- 
+
+.submit-btnASSER{
+
+     width: 30%;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0047ab, #4169e1);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.submit-btnASSER:hover{
+      background: linear-gradient(135deg, #003580, #2452c5);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 71, 171, 0.25);
+}
+
+.submit-btnASSER:active {
+    transform: scale(0.98);
+}
+
 /* MESSAGE */
  
 #message {
@@ -292,5 +319,8 @@ body {
  
     .submit-btn {
         font-size: 14px;
+    }
+    .submit-btnASSER {
+        font-size: 10px;
     }
 }

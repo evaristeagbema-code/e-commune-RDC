@@ -66,7 +66,7 @@ window.gererChangementStatut = function() {
  
 window.verifierMotDePasse = function() {
   const mdpInput = document.getElementById("inputPassword").value;
-  if (mdpInput === "EaGMjMmDM@&243") {
+  if (mdpInput === "ASSERpp@+243") {
     estConnecte = true;
     document.getElementById("inputPassword").value = "";
     verifierAffichageAdmin();

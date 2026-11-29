@@ -7,6 +7,24 @@ body {
   padding: 10px;
   color: #333;
 }
+
+.aceuil{
+
+   width: 10%;
+  display: grid;
+  justify-content: center;
+  gap: 12px;
+  background: rgb(16, 16, 187);
+  text-decoration: none;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
 .logoASSER{
   width: 90px;
   height: 50px;
